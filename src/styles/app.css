@@ -1,0 +1,210 @@
+@import 'tailwindcss' source('../');
+
+/* ─── Base Reset ──────────────────────────────────────────────────────────── */
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    @apply text-gray-900 bg-white antialiased;
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+  }
+
+  /* Remove focus outlines for mouse users, keep for keyboard */
+  .using-mouse * {
+    outline: none !important;
+  }
+
+  /* Custom focus ring for keyboard users */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-black;
+  }
+}
+
+/* ─── Lock Screen ─────────────────────────────────────────────────────────── */
+
+@layer components {
+  .lock-screen {
+    @apply min-h-dvh flex items-center justify-center p-4;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.02) 0%, transparent 50%);
+  }
+
+  .lock-card {
+    @apply w-full max-w-sm;
+  }
+
+  .lock-icon {
+    @apply w-16 h-16 mx-auto mb-8 text-gray-300;
+  }
+
+  .lock-input {
+    @apply w-full px-4 py-4 text-lg text-center bg-gray-50 border border-gray-200 rounded-xl
+      transition-all duration-200 placeholder:text-gray-400;
+  }
+
+  .lock-input:focus {
+    @apply bg-white border-gray-900 ring-0 outline-none;
+  }
+
+  .lock-input:invalid {
+    @apply border-red-300;
+  }
+
+  .lock-button {
+    @apply w-full py-4 text-lg font-medium text-white bg-gray-900 rounded-xl
+      transition-all duration-200 cursor-pointer;
+  }
+
+  .lock-button:hover {
+    @apply bg-gray-800;
+  }
+
+  .lock-button:active {
+    @apply scale-[0.98];
+  }
+
+  .lock-button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .lock-error {
+    @apply text-sm text-red-600 text-center mt-3;
+  }
+}
+
+/* ─── Upload Screen ───────────────────────────────────────────────────────── */
+
+@layer components {
+  .upload-screen {
+    @apply min-h-dvh bg-white;
+  }
+
+  .upload-header {
+    @apply sticky top-0 z-10 bg-white/80 backdrop-blur-sm border-b border-gray-100;
+  }
+
+  .upload-dropzone {
+    @apply relative border-2 border-dashed border-gray-200 rounded-2xl p-8
+      transition-all duration-200 cursor-pointer;
+  }
+
+  .upload-dropzone:hover {
+    @apply border-gray-400 bg-gray-50/50;
+  }
+
+  .upload-dropzone.drag-active {
+    @apply border-gray-900 bg-gray-50;
+  }
+
+  .upload-dropzone-icon {
+    @apply w-12 h-12 mx-auto mb-4 text-gray-300;
+  }
+
+  .upload-file-item {
+    @apply flex items-center gap-3 p-3 bg-gray-50 rounded-xl;
+  }
+
+  .upload-file-thumb {
+    @apply w-12 h-12 rounded-lg object-cover bg-gray-200 flex-shrink-0;
+  }
+
+  .upload-file-name {
+    @apply text-sm font-medium text-gray-900 truncate flex-1;
+  }
+
+  .upload-file-size {
+    @apply text-xs text-gray-500;
+  }
+
+  .upload-file-status {
+    @apply flex-shrink-0;
+  }
+
+  .upload-file-remove {
+    @apply p-1 text-gray-400 hover:text-gray-900 transition-colors cursor-pointer;
+  }
+
+  .upload-submit {
+    @apply w-full py-4 text-lg font-medium text-white bg-gray-900 rounded-xl
+      transition-all duration-200 cursor-pointer;
+  }
+
+  .upload-submit:hover {
+    @apply bg-gray-800;
+  }
+
+  .upload-submit:active {
+    @apply scale-[0.98];
+  }
+
+  .upload-submit:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .upload-progress {
+    @apply w-full h-2 bg-gray-100 rounded-full overflow-hidden;
+  }
+
+  .upload-progress-bar {
+    @apply h-full bg-gray-900 rounded-full transition-all duration-300;
+  }
+
+  .upload-success {
+    @apply text-center py-12;
+  }
+
+  .upload-success-icon {
+    @apply w-16 h-16 mx-auto mb-4 text-gray-900;
+  }
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
